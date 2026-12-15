@@ -1,0 +1,52 @@
+
+module Test
+{
+    struct DataItem
+    {
+        1 optional int k ;
+        2 optional string v ;
+    };
+
+    struct TestReq
+    {
+        1 optional int a = 1000;
+        2 optional int b = 1000;
+
+        3 optional int id = 1000;
+        4 optional string msg;
+        5 optional double value = 1.0;
+        6 optional bool flag = false;
+        7 optional vector<DataItem> items;
+        8 optional map<string,DataItem> mt;
+    };
+
+    struct TestRsp
+    {
+        1 optional int c;
+
+        2 optional vector<int> ids;
+        3 optional map<string,string> data;
+
+        6 optional map<string,DataItem> items;
+    };
+
+    struct EnoStatus
+    {
+        1 optional int ret;
+        2 optional string msg;
+    };
+
+    interface Hello
+    {
+
+	    int add(int a, int b);
+
+        int test(TestReq req ,out TestRsp rsp );
+
+        int testParams(int a, TestReq req , DataItem itemReq , out DataItem itemRsp ,out TestRsp rsp ,out string c);
+
+        EnoStatus testData(TestReq req, out TestRsp rsp);
+    };
+};
+
+    

@@ -1,0 +1,121 @@
+
+module Test
+{
+	struct NoteItem
+    {
+		1 optional vector<string> ns;
+    };
+
+    struct DataItem
+    {
+        1 optional int k ;
+        2 optional string v ;
+		3 optional vector<string> vs;
+		4 optional NoteItem nt;
+    };
+
+    struct TestReq
+    {
+        1 optional int a = 1000;
+        2 optional int b = 1000;
+
+        3 optional int id = 1000;
+        4 optional string msg;
+        5 optional double value = 1.0;
+        6 optional bool flag = false;
+        7 optional vector<DataItem> items;
+        8 optional map<string,DataItem> mt;
+
+		9 optional map<string,vector<DataItem> > mvt;
+		10 optional vector<int> vi;
+		11 optional DataItem dt;
+
+    };
+
+    struct TestRsp
+    {
+        1 optional int c;
+
+        2 optional vector<int> ids;
+        3 optional map<string,string> data;
+
+        6 optional map<string,DataItem> items;
+    };
+
+    struct EnoStatus
+    {
+        1 optional int ret;
+        2 optional string msg;
+    };
+
+    /////////////////////////
+
+	struct Depth
+	{
+		1 optional string symbol;
+		2 optional vector<double> bidPrices;
+		3 optional vector<double> askPrices;
+		4 optional vector<double> midPrices;
+		5 optional vector<int> bidQuantities;
+		6 optional vector<int> askQuantities;
+		7 optional map<string,string> extraParams;
+	};
+
+    struct CostReq
+    {
+        //0 optional long ts;
+        1 optional string text;
+        2 optional bool toApama = false;
+        3 optional Depth depth;
+        //4 optional EntrustConfirm entrustConfirm;
+        //5 optional DealInfo dealInfo;
+        //6 optional StartAlgoTask algoTask;
+        //7 optional Tick tick;
+    };
+
+    struct CostItem
+    {
+        1 optional long count ;
+        2 optional long timeFirst ;
+        3 optional long timeCuurent ;
+        4 optional double avg ;
+        5 optional string msg;
+    };
+
+    struct FetchReq
+    {
+        1 optional string msg;
+        2 optional vector<CostItem> req;
+    };
+
+    struct FetchRsp
+    {
+        1 optional map<string,CostItem> name2Cost;
+        2 optional vector<CostItem> items;
+    };
+
+    interface Hello
+    {
+
+	    int add(int a, int b);
+
+        int test(TestReq req ,out TestRsp rsp );
+
+        int testParams(int a, TestReq req , DataItem itemReq , out DataItem itemRsp ,out TestRsp rsp ,out string c);
+
+        EnoStatus testData(TestReq req, out TestRsp rsp);
+
+        /**
+        * 测试耗时
+        */
+        int testCost(CostReq text, out long serverUs);
+
+        /**
+        * 测试耗时
+        */
+        int fetchCost(FetchReq req,out FetchRsp rsp);
+
+    };
+};
+
+    

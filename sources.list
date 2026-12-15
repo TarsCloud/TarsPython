@@ -1,0 +1,27 @@
+
+deb http://mirrors.aliyun.com/debian/ bookworm main non-free non-free-firmware contrib
+deb-src http://mirrors.aliyun.com/debian/ bookworm main non-free non-free-firmware contrib
+deb http://mirrors.aliyun.com/debian-security/ bookworm-security main
+deb-src http://mirrors.aliyun.com/debian-security/ bookworm-security main
+deb http://mirrors.aliyun.com/debian/ bookworm-updates main non-free non-free-firmware contrib
+deb-src http://mirrors.aliyun.com/debian/ bookworm-updates main non-free non-free-firmware contrib
+deb http://mirrors.aliyun.com/debian/ bookworm-backports main non-free non-free-firmware contrib
+deb-src http://mirrors.aliyun.com/debian/ bookworm-backports main non-free non-free-firmware contrib
+
+
+deb http://mirrors.tuna.tsinghua.edu.cn/debian/ bookworm main non-free non-free-firmware contrib
+deb-src http://mirrors.tuna.tsinghua.edu.cn/debian/ bookworm main non-free non-free-firmware contrib
+deb http://mirrors.tuna.tsinghua.edu.cn/debian-security/ bookworm-security main
+deb-src http://mirrors.tuna.tsinghua.edu.cn/debian-security/ bookworm-security main
+deb http://mirrors.tuna.tsinghua.edu.cn/debian/ bookworm-updates main non-free non-free-firmware contrib
+deb-src http://mirrors.tuna.tsinghua.edu.cn/debian/ bookworm-updates main non-free non-free-firmware contrib
+deb http://mirrors.tuna.tsinghua.edu.cn/debian/ bookworm-backports main non-free non-free-firmware contrib
+deb-src http://mirrors.tuna.tsinghua.edu.cn/debian/ bookworm-backports main non-free non-free-firmware contrib
+
+# deb http://snapshot.debian.org/archive/debian/20220711T000000Z bullseye main
+deb http://deb.debian.org/debian bullseye main
+# deb http://snapshot.debian.org/archive/debian-security/20220711T000000Z bullseye-security main
+deb http://deb.debian.org/debian-security bullseye-security main
+# deb http://snapshot.debian.org/archive/debian/20220711T000000Z bullseye-updates main
+deb http://deb.debian.org/debian bullseye-updates main
+
