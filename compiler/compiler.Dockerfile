@@ -40,7 +40,7 @@ RUN mkdir -p /root/TarsPython/
 
 COPY tarscpp /root/TarsPython/tarscpp
 
-RUN rm -rf /root/TarsPython/tarscpp/build \
+RUN sh /root/TarsPython/tarscpp/scripts/install-tarsc.sh && rm -rf /root/TarsPython/tarscpp/build \
     && mkdir -p /root/TarsPython/tarscpp/build \
     && cd /root/TarsPython/tarscpp/build \
     && cmake .. -DTARS_STD_SHARED_PTR=ON \

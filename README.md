@@ -62,7 +62,7 @@ docker run --rm --name compiler -v `pwd`:/data tars-python-compiler bash -c "/da
 
 ```
 >cd example/HelloServer
->python main.py --config=Test.HelloServer.config.conf
+>python HelloServer.py --config=Test.HelloServer.config.conf
 
 in app init........... Test HelloServer
 ep: tcp -h 0.0.0.0 -p 11111 -t 60000
@@ -81,12 +81,12 @@ in hello imp initialize ...
 ```
 >cd example/HelloServer
 >python HelloClient.py 
-ret: 0 rsp: {'_tars_double_precision_': -1, 'c': 7, 'ids': [], 'data': {}, 'items': {}}
-ret: 0 rsp: {'_tars_double_precision_': -1, 'c': 7, 'ids': [], 'data': {}, 'items': {}}
-ret: 0 rsp: {'_tars_double_precision_': -1, 'c': 7, 'ids': [], 'data': {}, 'items': {}}
+ret: 0 rsp: {'c': 7, 'ids': [], 'data': {}, 'items': {}}
+ret: 0 rsp: {'c': 7, 'ids': [], 'data': {}, 'items': {}}
+ret: 0 rsp: {'c': 7, 'ids': [], 'data': {}, 'items': {}}
 3.858804702758789 avg(ms): 1.2862682342529297 3855
 rpc before: 1711172368.9582412
-callback_test: 0 {'_tars_double_precision_': -1, 'c': 300, 'ids': [], 'data': {}, 'items': {}}
+callback_test: 0 {'c': 300, 'ids': [], 'data': {}, 'items': {}}
 ```
 
 
@@ -135,37 +135,24 @@ python HelloClient.py
 #输出
 ...
 rpc before: 1652925700.5920298
-callback_test: 0 {'_tars_double_precision_': -1, 'c': 300}
+callback_test: 0 {'c': 300}
 
 #如果没有抛出异常，则运行正确
 ```
 
 #### 打包方式
 
-代码开发完成后，需要将代码打包成一个单独的可执行程序，来通过tars平台发布.
+在与目标节点兼容的系统中激活虚拟环境，安装包含新版 `create_tar.py` 的 wheel。以下命令从脚手架工程目录执行。
 
-使用打包方式下, 可以将整个程序打包成一个可执行程序, 服务器上不需要安装python环境了, 但是会导致这个包非常大! 
-
-打包依赖 pyinstaller，需要先安装pyinstaller : `pip install pyinstaller`
-
-```c++
-#进入工程目录
-cd HelloServer
-    
-#打包服务
-create_tar.py main.py 
-
-#生成文件/文件夹如下
-HelloServer       --可执行程序
-HelloServer.tgz   --用于发布到管理平台的tgz包
-build		 	  --打包自动生成的中间过程文件
-
-#直接执行可执行程序来启动服务端，如果启动正常，则打包成功，否则需要确认python环境和pyinstaller是否正确安装
-./HelloServer --config=Test.HelloServer.config.conf
-
-
+```sh
+python -m pip install pyinstaller
+create_tar.py main.py --rename HelloServer
+tar -tzf HelloServer.tgz
 ```
 
+仓库示例在 `example/HelloServer` 下运行 `create_tar.py HelloServer.py`。两种方式均生成可执行文件和包含 `HelloServer/HelloServer` 的发布包。首次启动时等服务开始监听，再执行客户端。框架配置与业务配置需要另外提供。
+
+脚本默认排除 PyQt5 和 matplotlib，可重复传入 `--exclude 模块名`。若存在同名 `.spec` 文件，请在该文件内设置排除项。成功重建时已有的 tgz 会按时间戳备份。
 
 ### 非打包方式
 
@@ -176,3 +163,47 @@ build		 	  --打包自动生成的中间过程文件
 tar czfv HelloServer.tgz HelloServer
 ```
 
+## Python Hello 与统一编译器（预览）
+
+只生成代码时可直接在 HelloServer 目录执行 `"$TARSC_EXECUTABLE" --python_out=. Hello.tars`，无需 Go 或 C++ 工具链。原生命令按模块创建 `Test/Hello.py`，兼容命令 `tars2py` 和 `tars2python` 直接写入指定目录，因此使用 `--dir=Test`。导入示例为 `from Test.Hello import HelloProxy`。同包依赖使用相对导入，已有的 `__init__.py` 会保留。
+
+运行示例需在虚拟环境中安装与本机 Python 匹配、包含 `tars.kernel` 的新版 TarsPython wheel。以下命令从TarsPython 根目录执行，替换编译器路径。示例使用临时副本，仅监听本机。
+
+```sh
+export TARSC_EXECUTABLE=/absolute/path/to/tarsc
+work=$(mktemp -d)
+cp -R example/HelloServer "$work/"
+cd "$work/HelloServer"
+tars2py --dir=Test Hello.tars
+sed -e '/^[[:space:]]*node=/d' -e '/^[[:space:]]*locator=/d' \
+    -e '/^[[:space:]]*stat=/d' -e '/^[[:space:]]*property=/d' \
+    -e 's/0\.0\.0\.0/127.0.0.1/g' Test.HelloServer.config.conf >local.conf
+pwd
+python HelloServer.py --config=local.conf
+```
+
+在另一终端激活同一虚拟环境，进入上面 pwd 输出的目录，执行 `python HelloClient.py`。同步结果为 7，异步回调结果为 300。完成后用 Ctrl+C 停止服务。
+
+`TARSC_BIN` 也可指定宿主机编译器绝对路径。取消两个变量后使用 PATH 或共享缓存中与锁文件匹配的程序。
+
+构建 wheel 时，使用启用 `TARS_STD_SHARED_PTR=ON` 的 TarsCpp SDK。使用新版 SDK 的 `servant/makefile/tars-compiler.cmake` 可同时切换 C++ 依赖生成。wheel 携带锁和安装脚本。首次调用 `tars2py` 缺少编译器时，按提示执行安装命令。扩展仍需编译。
+
+
+### Install the IDL compiler
+
+Before generating code, run `sh tarscpp/scripts/install-tarsc.sh` or `.\tarscpp\scripts\install-tarsc.ps1` in Windows PowerShell. The installer verifies the host tool against `tarsc.lock` and shares it through `~/.tars/versions` or `TARSC_CACHE_DIR`. For offline use, pass `--assets DIRECTORY` (PowerShell `-Assets DIRECTORY`) with the matching ZIP.
+
+
+### 安装 IDL 编译器
+
+首次生成代码前执行 `sh tarscpp/scripts/install-tarsc.sh`，Windows PowerShell 执行 `.\tarscpp\scripts\install-tarsc.ps1`。脚本按 `tarsc.lock` 校验并安装当前主机的编译器。各项目共享 `~/.tars/versions` 或 `TARSC_CACHE_DIR`。离线时追加 `--assets 目录`（PowerShell 用 `-Assets 目录`），提供同批 ZIP。
+
+### TUP 和 JSON 协议升级
+
+升级 wheel 后请使用 `tars2python` 重新生成服务端代码。当前 TarsCpp 使用 TUP v3 和 JSON v5。生成的分发逻辑也识别 v2 和旧版 JSON 版本号 9，实际接收的版本取决于底层服务协议。
+
+`TarsUniPacket()` 默认使用 v3。需要 v2 嵌套映射时使用 `TarsUniPacket(2)`。直接处理完整报文使用 `encode()`、`decode(frame)`。处理 Current.getRequestBuffer() 返回的参数时使用 `decode_payload(data, version)`，回包使用 `encode_payload()`。旧导入路径和 `WUPVERSION = 2` 继续可用。
+
+## TARS v1 Push Callback
+
+With a regenerated proxy use `proxy.tars_set_push_callback(handler, PushNotice)` for IDL objects or omit the type for bytes. Retain the proxy for the lifetime of the subscription. On the server use `current.sendPushResponse(0, "onNotice", notice.toBuffer())`. Register before the subscription RPC and repeat the application subscription after reconnect.

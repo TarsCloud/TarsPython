@@ -62,9 +62,9 @@ def create_tars():
     save_data_to_file(tars_file,tars_context)
 
 def create_tars_python():
-    cmd = 'tars2py ' + tars_file + ' --dir=' + target_dir  + '/' + args.app + ' ---base-package=' + args.app
-    print(cmd)
-    os.system(cmd)
+    import subprocess
+    subprocess.run(['tars2py', tars_file, '--dir=' + os.path.join(target_dir, args.app),
+                    '--base-package=' + args.app], check=True)
 
 def create_client():
     client_context = '''
