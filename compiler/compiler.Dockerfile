@@ -14,7 +14,7 @@ RUN if [ "$COPY_SOURCES_LIST" = "true" ]; then cp -rf /etc/apt/sources.list.bak 
 # Install
 RUN apt update
 
-RUN apt install -y build-essential unzip make cmake flex bison openssl ca-certificates iputils-ping wget curl tcpdump net-tools binutils procps tree iproute2 tzdata localepurge \
+RUN apt install -y build-essential unzip make cmake openssl ca-certificates iputils-ping wget curl tcpdump net-tools binutils procps tree iproute2 tzdata localepurge \
     && apt install -y libprotobuf-dev libprotobuf-c-dev zlib1g-dev libssl-dev psmisc telnet \
     && apt autoremove -y python3 \
     && apt clean
