@@ -146,10 +146,7 @@ class JsonInputStream(object):
 
         m_item = self._json_dict[tag]
         omap = coder();
-        print("readm map m_item:" ,m_item )
         for key, value in m_item.items():
-            print("readm ktype:", coder.ktype )
-            print("readm vtype:", coder.vtype )
 
             k = JsonInputStream.readitem(coder.ktype,key,True);
             v = JsonInputStream.readitem(coder.vtype,value,True);

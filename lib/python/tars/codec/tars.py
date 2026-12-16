@@ -48,32 +48,6 @@ class DataHead:
 class TarsOutputStream(object):
     def __init__(self):
         self.__buffer = BinBuffer();
-        # self._double_precision = -1;
-        # self._old_double_precision = [];
-		
-    # def writeDoubleCompress(self, n, tag):
-    #     DataHead.writeTo(self.__buffer, tag, DataHead.EN_DOUBLECOMPRESS);
-    #     l = util.tars_dftol(n, self.getPrecision());
-    #     pl = (self.getPrecision() << 4)
-    #     if 0 == l:
-    #         self.__buffer.writeBuf(struct.pack('!B', pl));
-    #     elif l >= (-128) and l <= 127:
-    #         pl += 0x01;
-    #         self.__buffer.writeBuf(struct.pack('!B', pl));
-    #         self.__buffer.writeBuf(struct.pack('!b', l));
-    #     elif l >= (-32768) and l <= 32767:
-    #         pl += 0x02;
-    #         self.__buffer.writeBuf(struct.pack('!B', pl));
-    #         self.__buffer.writeBuf(struct.pack('!h', l));
-    #     elif l >= (-2147483647 - 1) and l <= 2147483647:
-    #         pl += 0x04;
-    #         self.__buffer.writeBuf(struct.pack('!B', pl));
-    #         self.__buffer.writeBuf(struct.pack('!i', l));
-    #     else:
-    #         pl += 0x08;
-    #         self.__buffer.writeBuf(struct.pack('!B', pl));
-    #         self.__buffer.writeBuf(struct.pack('!q', l));
-
 
     def __writeBoolean(self, tag, value):
         self.__writeInt8(tag, int(value));
@@ -108,18 +82,10 @@ class TarsOutputStream(object):
             self.__buffer.writeBuf(struct.pack('!q', value));
 
     def __writeFloat(self, tag, value):
-        # if self.hasSetPrecision():
-        #     l = util.tars_dftol(value, self.getPrecision());
-        #     if l >= (-32768) and l <= 32767:
-        #         self.writeDoubleCompress(value, tag);
-        #         return;
         DataHead.writeTo(self.__buffer, tag, DataHead.EN_FLOAT);
         self.__buffer.writeBuf(struct.pack('!f', value));
 
     def __writeDouble(self, tag, value):
-        # if self.hasSetPrecision():
-        #     self.writeDoubleCompress(value, tag);
-        # else:
         DataHead.writeTo(self.__buffer, tag, DataHead.EN_DOUBLE);
         self.__buffer.writeBuf(struct.pack('!d', value));
 
@@ -195,56 +161,10 @@ class TarsOutputStream(object):
     def getBuffer(self):
         return self.__buffer.getBuffer();
 
-    # def setPrecision(self, precision):
-    #     if precision == -1 or (precision >= 0 and precision <= 15):
-    #         self._double_precision = precision;
-    #         return True;
-    #     else:
-    #         return False;
-    #
-    # def getPrecision(self):
-    #     return self._double_precision;
-    #
-    # def hasSetPrecision(self):
-    #     return (self._double_precision >= 0 and self._double_precision <= 15)
-    #
-    # def savePrecision(self, precision):
-    #     self._old_double_precision.append(self._double_precision);
-    #     self._double_precision = precision;
-    #
-    # def resumePrecision(self):
-    #     self._double_precision = self._old_double_precision.pop();
 
 class TarsInputStream(object):
     def __init__(self, buff):
         self.__buffer = BinBuffer(buff);
-        # self._double_precision = -1;
-        # self._old_double_precision = [];
-
-    # def readDoubleCompress(self, tag):
-    #     pl = 0;
-    #     helper, = struct.unpack_from('!B', self.__buffer.buffer, self.__buffer.position);
-    #     self.__buffer.position += 1;
-    #     d = (helper & 0xF0) >> 4;
-    #     #t: int len
-    #     t = (helper & 0x0F);
-    #     l = 0
-    #     if t == 0:
-    #         pass;
-    #     elif t == 1:
-    #         l, = struct.unpack_from('!b', self.__buffer.buffer, self.__buffer.position);
-    #     elif t == 2:
-    #         l, = struct.unpack_from('!h', self.__buffer.buffer, self.__buffer.position);
-    #     elif t == 4:
-    #         l, = struct.unpack_from('!i', self.__buffer.buffer, self.__buffer.position);
-    #     elif t == 8:
-    #         l, = struct.unpack_from('!q', self.__buffer.buffer, self.__buffer.position);
-    #     else:
-    #         raise TarsTarsDecodeMismatch("read with invalid compress double len, tag len:%d, %d." % (tag, t));
-    #     self.__buffer.position += t;
-    #     value = tools.tars_ltodf(l, d);
-    #     self.setMaxPrecision(d);
-    #     return value;
 
     def __peekFrom(self):
         helper, = struct.unpack_from('!B', self.__buffer.buffer, self.__buffer.position);
@@ -483,8 +403,6 @@ class TarsInputStream(object):
                 value, = struct.unpack_from('!f', self.__buffer.buffer, self.__buffer.position)
                 self.__buffer.position += 4;
                 return value;
-            # elif p == DataHead.EN_DOUBLECOMPRESS:
-            #     return self.readDoubleCompress(tag)
             else:
                 raise TarsTarsDecodeMismatch("read 'Float' type mismatch, tag: %d, get type: %d." % (tag, p));
         elif require:
@@ -504,8 +422,6 @@ class TarsInputStream(object):
                 value, = struct.unpack_from('!d', self.__buffer.buffer, self.__buffer.position);
                 self.__buffer.position += 8;
                 return value;
-            # elif p == DataHead.EN_DOUBLECOMPRESS:
-            #     return self.readDoubleCompress(tag)
             else:
                 raise TarsTarsDecodeMismatch("read 'Double' type mismatch, tag: %d, get type: %d." % (tag, p));
         elif require:
@@ -585,16 +501,6 @@ class TarsInputStream(object):
         else:
             raise TarsTarsUnsupportType("tars unsupport data type:" % coder.__tars_index__);
 
-    # def setMaxPrecision(self, precision):
-    #     if precision >= self._double_precision:
-    #         self._double_precision = precision;
-    # def savePrecision(self):
-    #     self._old_double_precision.append(self._double_precision);
-    #     self._double_precision = -1;
-    # def resumePrecision(self):
-    #     precision = self._double_precision;
-    #     self._double_precision = self._old_double_precision.pop();
-    #     return precision;
 
 class TarsHelper:
     def __init__(self):
