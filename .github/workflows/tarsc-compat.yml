@@ -26,7 +26,7 @@ jobs:
           opts=(-DTARS_STD_SHARED_PTR=ON -DTARS_SSL=OFF -DTARS_MYSQL=OFF -DTARS_GZIP=OFF -DCMAKE_DISABLE_FIND_PACKAGE_BISON=ON -DCMAKE_DISABLE_FIND_PACKAGE_FLEX=ON)
           cmake -S tarscpp -B sdk-build -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/sdk" -DONLY_LIB=ON -DCMAKE_BUILD_TYPE=Release "${opts[@]}"
           cmake --build sdk-build --parallel 4
-          cmake --install sdk-build
-          cmake -S . -B build -DTARS_INSTALL_PATH="$RUNNER_TEMP/sdk" "${opts[@]}" -DPython3_EXECUTABLE="$(which python)"
+          DESTDIR="$RUNNER_TEMP/stage" cmake --install sdk-build
+          cmake -S . -B build -DTARS_INSTALL_PATH="$RUNNER_TEMP/stage$RUNNER_TEMP/sdk" "${opts[@]}" -DPython3_EXECUTABLE="$(which python)"
           cmake --build build --parallel 4
           python -m pip install --no-index build/release/content/*.whl
