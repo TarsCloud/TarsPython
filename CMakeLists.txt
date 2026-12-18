@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.21)
 
 project(TarsPython)
 
+include("${CMAKE_CURRENT_LIST_DIR}/tarscpp/cmake/CheckTarsc.cmake")
+
 option(TARS_MYSQL "default mysql" ON)
 
 if(WIN32)
@@ -118,7 +120,11 @@ set(PYTHON_PLATFORM "${OS_TYPE}_${CPU_TYPE}")
 #set(PYTHON_PLATFORM "${Python3_SOABI}")
 
 if(APPLE)
-    set(PYTHON_PLATFORM macosx_10_9_universal)
+    # Match the interpreter used to build the native extension.
+    execute_process(COMMAND "${Python3_EXECUTABLE}" -c
+        "import sysconfig; print(sysconfig.get_platform().replace('-', '_').replace('.', '_'))"
+        OUTPUT_VARIABLE PYTHON_PLATFORM OUTPUT_STRIP_TRAILING_WHITESPACE
+        COMMAND_ERROR_IS_FATAL ANY)
 endif ()
 
 
@@ -145,8 +151,9 @@ set(LIB_NET_CORE "kernel.${Python3_SOABI}")
 set(TOOL_TARS_PY "tars2py")
 
 add_definitions(-DPYBIND11_NO_ASSERT_GIL_HELD_INCREF_DECREF)
-add_subdirectory(lib)
+# Configure the generator before the wheel target consumes its path.
 add_subdirectory(src)
+add_subdirectory(lib)
 
 add_custom_target(compiler
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}

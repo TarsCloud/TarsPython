@@ -1,9 +1,35 @@
-
-gen_server(tars ${TOOL_TARS_PY})
-
-if(WIN32)
-target_compile_options(${TOOL_TARS_PY} PRIVATE /MT)
+# A cross-built wheel only needs the scripts and lock.
+set(_tool "")
+foreach(_key TARSC_EXECUTABLE TARSC_BIN)
+    set(_path "${${_key}}")
+    if(NOT _path)
+        set(_path "$ENV{${_key}}")
+    endif()
+    if(_path)
+        if(NOT IS_ABSOLUTE "${_path}" OR NOT EXISTS "${_path}" OR IS_DIRECTORY "${_path}")
+            message(FATAL_ERROR "${_key} requires an absolute host executable")
+        endif()
+        get_filename_component(_real "${_path}" REALPATH)
+        if(_tool AND NOT _tool STREQUAL _real)
+            message(FATAL_ERROR "Conflicting TARSC_EXECUTABLE and TARSC_BIN")
+        endif()
+        set(_tool "${_real}")
+    endif()
+endforeach()
+if(_tool AND NOT CMAKE_CROSSCOMPILING)
+    execute_process(COMMAND "${_tool}" --compat=tars2py --version
+        RESULT_VARIABLE _probe OUTPUT_QUIET TIMEOUT 10)
+    if(NOT "${_probe}" STREQUAL "0")
+        message(FATAL_ERROR "Cannot run tarsc: ${_tool}")
+    endif()
+    set(_alias "${CMAKE_BINARY_DIR}/bin/tars2py${CMAKE_EXECUTABLE_SUFFIX}")
+    add_custom_target(${TOOL_TARS_PY} ALL
+        COMMAND "${CMAKE_COMMAND}" -E make_directory "${CMAKE_BINARY_DIR}/bin"
+        COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${_tool}" "${_alias}"
+        BYPRODUCTS "${_alias}" VERBATIM)
+    set_property(TARGET ${TOOL_TARS_PY} PROPERTY TARS_PY_FILE "${_alias}")
+elseif(CMAKE_CROSSCOMPILING)
+    add_custom_target(${TOOL_TARS_PY} ALL)
+else()
+    message(FATAL_ERROR "Missing host tarsc")
 endif()
-
-target_link_libraries(${TOOL_TARS_PY} tarsparse)
-add_dependencies(${TOOL_TARS_PY} thirdparty)

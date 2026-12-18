@@ -5,6 +5,10 @@ WORKDIR /root/
 RUN mkdir -p /root/TarsPython/
 
 ## 编译涉及到的文件
+COPY tarscpp/cmake/CheckTarsc.cmake /root/TarsPython/tarscpp/cmake/CheckTarsc.cmake
+COPY tarscpp/scripts /root/TarsPython/tarscpp/scripts
+COPY tarscpp/tarsc.lock /root/TarsPython/tarscpp/tarsc.lock
+RUN sh /root/TarsPython/tarscpp/scripts/install-tarsc.sh
 COPY lib /root/TarsPython/lib
 COPY src /root/TarsPython/src
 COPY CMakeLists.txt /root/TarsPython/CMakeLists.txt

@@ -2,25 +2,11 @@
 # -*- coding: utf-8 -*-
 
 from setuptools import setup, find_packages
-import platform,os
+import os
 
 version = os.getenv('TARS_SDK_VERSION')
 if version == "":
     version = "0.0.0"
-
-def is_windows_system():
-    return 'Windows' in platform.system()
-
-def is_linux_system():
-    return 'Linux' in platform.system()
-
-def is_macos_system():
-    return 'Darwin' in platform.system()
-
-if is_windows_system():
-    tarstool = 'tars/tars2py.exe'
-else:
-    tarstool = 'tars/tars2py'
 
 setup(
     name='tars',  # 包名称
@@ -30,11 +16,11 @@ setup(
     author='leoxshen',  # 作者信息
     packages= find_packages(),
     package_data={
-        '': ['*.txt', '*.so', '*.pyd', '*.dll', '*.dylib', '*.pyi','tars2py*'],
+        '': ['*.txt', '*.so', '*.pyd', '*.dll', '*.dylib', '*.pyi','tarsc.lock', 'scripts/install-tarsc.sh', 'scripts/install-tarsc.ps1'],
     },
-    data_files=[
-        ('bin', [tarstool]),
-    ],
+    entry_points={'console_scripts': [
+        'tars2py=tars.compiler:main',
+        'tars2python=tars.compiler:main',
+    ]},
     scripts=['script/create_tars_svr.py', 'script/create_tar.py']
-    #scripts=['tars/tars2py']
 )

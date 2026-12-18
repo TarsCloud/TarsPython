@@ -17,32 +17,24 @@ class NoteItem(tarscore.struct):
     
     @staticmethod
     def writeTo(oos, value):
-        oos.savePrecision(value._tars_double_precision_);
         if value.ns:
             oos.write(value.vctcls_ns, 1, value.ns);
-        oos.resumePrecision();
     
     @staticmethod
     def readFrom(ios):
-        ios.savePrecision();
         value = NoteItem();
         value.ns= ios.read(value.vctcls_ns, 1, False, value.ns);
-        value._tars_double_precision_ = ios.resumePrecision();
         return value;
     
     def toBuffer(self):
         oos = tarscore.TarsOutputStream();
-        oos.savePrecision(self._tars_double_precision_);
         if self.ns:
             oos.write(NoteItem.vctcls_ns, 1, self.ns);
-        oos.resumePrecision();
         return oos.getBuffer();
     
     def fromBuffer(self,buff):
         ios = tarscore.TarsInputStream(buff);
-        ios.savePrecision();
         self.ns = ios.read(NoteItem.vctcls_ns, 1, False, self.ns);
-        self._tars_double_precision_ = ios.resumePrecision();
     
     @staticmethod
     def writeToJson( oos, value):
@@ -89,7 +81,6 @@ class DataItem(tarscore.struct):
     
     @staticmethod
     def writeTo(oos, value):
-        oos.savePrecision(value._tars_double_precision_);
         if value.k != 0:
             oos.write(tarscore.int32, 1, value.k);
         if value.v != "":
@@ -97,22 +88,18 @@ class DataItem(tarscore.struct):
         if value.vs:
             oos.write(value.vctcls_vs, 3, value.vs);
         oos.write(NoteItem, 4, value.nt);
-        oos.resumePrecision();
     
     @staticmethod
     def readFrom(ios):
-        ios.savePrecision();
         value = DataItem();
         value.k= ios.read(tarscore.int32, 1, False, value.k);
         value.v= ios.read(tarscore.string, 2, False, value.v);
         value.vs= ios.read(value.vctcls_vs, 3, False, value.vs);
         value.nt= ios.read(NoteItem, 4, False, value.nt);
-        value._tars_double_precision_ = ios.resumePrecision();
         return value;
     
     def toBuffer(self):
         oos = tarscore.TarsOutputStream();
-        oos.savePrecision(self._tars_double_precision_);
         if self.k != 0:
             oos.write(tarscore.int32, 1, self.k);
         if self.v != "":
@@ -120,17 +107,14 @@ class DataItem(tarscore.struct):
         if self.vs:
             oos.write(DataItem.vctcls_vs, 3, self.vs);
         oos.write(NoteItem, 4, self.nt);
-        oos.resumePrecision();
         return oos.getBuffer();
     
     def fromBuffer(self,buff):
         ios = tarscore.TarsInputStream(buff);
-        ios.savePrecision();
         self.k = ios.read(tarscore.int32, 1, False, self.k);
         self.v = ios.read(tarscore.string, 2, False, self.v);
         self.vs = ios.read(DataItem.vctcls_vs, 3, False, self.vs);
         self.nt = ios.read(NoteItem, 4, False, self.nt);
-        self._tars_double_precision_ = ios.resumePrecision();
     
     @staticmethod
     def writeToJson( oos, value):
@@ -199,7 +183,6 @@ class TestReq(tarscore.struct):
     
     @staticmethod
     def writeTo(oos, value):
-        oos.savePrecision(value._tars_double_precision_);
         if value.a != 1000:
             oos.write(tarscore.int32, 1, value.a);
         if value.b != 1000:
@@ -221,11 +204,9 @@ class TestReq(tarscore.struct):
         if value.vi:
             oos.write(value.vctcls_vi, 10, value.vi);
         oos.write(DataItem, 11, value.dt);
-        oos.resumePrecision();
     
     @staticmethod
     def readFrom(ios):
-        ios.savePrecision();
         value = TestReq();
         value.a= ios.read(tarscore.int32, 1, False, value.a);
         value.b= ios.read(tarscore.int32, 2, False, value.b);
@@ -238,12 +219,10 @@ class TestReq(tarscore.struct):
         value.mvt= ios.read(value.mapcls_mvt, 9, False, value.mvt);
         value.vi= ios.read(value.vctcls_vi, 10, False, value.vi);
         value.dt= ios.read(DataItem, 11, False, value.dt);
-        value._tars_double_precision_ = ios.resumePrecision();
         return value;
     
     def toBuffer(self):
         oos = tarscore.TarsOutputStream();
-        oos.savePrecision(self._tars_double_precision_);
         if self.a != 1000:
             oos.write(tarscore.int32, 1, self.a);
         if self.b != 1000:
@@ -265,12 +244,10 @@ class TestReq(tarscore.struct):
         if self.vi:
             oos.write(TestReq.vctcls_vi, 10, self.vi);
         oos.write(DataItem, 11, self.dt);
-        oos.resumePrecision();
         return oos.getBuffer();
     
     def fromBuffer(self,buff):
         ios = tarscore.TarsInputStream(buff);
-        ios.savePrecision();
         self.a = ios.read(tarscore.int32, 1, False, self.a);
         self.b = ios.read(tarscore.int32, 2, False, self.b);
         self.id = ios.read(tarscore.int32, 3, False, self.id);
@@ -282,7 +259,6 @@ class TestReq(tarscore.struct):
         self.mvt = ios.read(TestReq.mapcls_mvt, 9, False, self.mvt);
         self.vi = ios.read(TestReq.vctcls_vi, 10, False, self.vi);
         self.dt = ios.read(DataItem, 11, False, self.dt);
-        self._tars_double_precision_ = ios.resumePrecision();
     
     @staticmethod
     def writeToJson( oos, value):
@@ -371,7 +347,6 @@ class TestRsp(tarscore.struct):
     
     @staticmethod
     def writeTo(oos, value):
-        oos.savePrecision(value._tars_double_precision_);
         if value.c != 0:
             oos.write(tarscore.int32, 1, value.c);
         if value.ids:
@@ -380,22 +355,18 @@ class TestRsp(tarscore.struct):
             oos.write(value.mapcls_data, 3, value.data);
         if value.items:
             oos.write(value.mapcls_items, 6, value.items);
-        oos.resumePrecision();
     
     @staticmethod
     def readFrom(ios):
-        ios.savePrecision();
         value = TestRsp();
         value.c= ios.read(tarscore.int32, 1, False, value.c);
         value.ids= ios.read(value.vctcls_ids, 2, False, value.ids);
         value.data= ios.read(value.mapcls_data, 3, False, value.data);
         value.items= ios.read(value.mapcls_items, 6, False, value.items);
-        value._tars_double_precision_ = ios.resumePrecision();
         return value;
     
     def toBuffer(self):
         oos = tarscore.TarsOutputStream();
-        oos.savePrecision(self._tars_double_precision_);
         if self.c != 0:
             oos.write(tarscore.int32, 1, self.c);
         if self.ids:
@@ -404,17 +375,14 @@ class TestRsp(tarscore.struct):
             oos.write(TestRsp.mapcls_data, 3, self.data);
         if self.items:
             oos.write(TestRsp.mapcls_items, 6, self.items);
-        oos.resumePrecision();
         return oos.getBuffer();
     
     def fromBuffer(self,buff):
         ios = tarscore.TarsInputStream(buff);
-        ios.savePrecision();
         self.c = ios.read(tarscore.int32, 1, False, self.c);
         self.ids = ios.read(TestRsp.vctcls_ids, 2, False, self.ids);
         self.data = ios.read(TestRsp.mapcls_data, 3, False, self.data);
         self.items = ios.read(TestRsp.mapcls_items, 6, False, self.items);
-        self._tars_double_precision_ = ios.resumePrecision();
     
     @staticmethod
     def writeToJson( oos, value):
@@ -470,38 +438,30 @@ class EnoStatus(tarscore.struct):
     
     @staticmethod
     def writeTo(oos, value):
-        oos.savePrecision(value._tars_double_precision_);
         if value.ret != 0:
             oos.write(tarscore.int32, 1, value.ret);
         if value.msg != "":
             oos.write(tarscore.string, 2, value.msg);
-        oos.resumePrecision();
     
     @staticmethod
     def readFrom(ios):
-        ios.savePrecision();
         value = EnoStatus();
         value.ret= ios.read(tarscore.int32, 1, False, value.ret);
         value.msg= ios.read(tarscore.string, 2, False, value.msg);
-        value._tars_double_precision_ = ios.resumePrecision();
         return value;
     
     def toBuffer(self):
         oos = tarscore.TarsOutputStream();
-        oos.savePrecision(self._tars_double_precision_);
         if self.ret != 0:
             oos.write(tarscore.int32, 1, self.ret);
         if self.msg != "":
             oos.write(tarscore.string, 2, self.msg);
-        oos.resumePrecision();
         return oos.getBuffer();
     
     def fromBuffer(self,buff):
         ios = tarscore.TarsInputStream(buff);
-        ios.savePrecision();
         self.ret = ios.read(tarscore.int32, 1, False, self.ret);
         self.msg = ios.read(tarscore.string, 2, False, self.msg);
-        self._tars_double_precision_ = ios.resumePrecision();
     
     @staticmethod
     def writeToJson( oos, value):
@@ -560,7 +520,6 @@ class Depth(tarscore.struct):
     
     @staticmethod
     def writeTo(oos, value):
-        oos.savePrecision(value._tars_double_precision_);
         if value.symbol != "":
             oos.write(tarscore.string, 1, value.symbol);
         if value.bidPrices:
@@ -575,11 +534,9 @@ class Depth(tarscore.struct):
             oos.write(value.vctcls_askQuantities, 6, value.askQuantities);
         if value.extraParams:
             oos.write(value.mapcls_extraParams, 7, value.extraParams);
-        oos.resumePrecision();
     
     @staticmethod
     def readFrom(ios):
-        ios.savePrecision();
         value = Depth();
         value.symbol= ios.read(tarscore.string, 1, False, value.symbol);
         value.bidPrices= ios.read(value.vctcls_bidPrices, 2, False, value.bidPrices);
@@ -588,12 +545,10 @@ class Depth(tarscore.struct):
         value.bidQuantities= ios.read(value.vctcls_bidQuantities, 5, False, value.bidQuantities);
         value.askQuantities= ios.read(value.vctcls_askQuantities, 6, False, value.askQuantities);
         value.extraParams= ios.read(value.mapcls_extraParams, 7, False, value.extraParams);
-        value._tars_double_precision_ = ios.resumePrecision();
         return value;
     
     def toBuffer(self):
         oos = tarscore.TarsOutputStream();
-        oos.savePrecision(self._tars_double_precision_);
         if self.symbol != "":
             oos.write(tarscore.string, 1, self.symbol);
         if self.bidPrices:
@@ -608,12 +563,10 @@ class Depth(tarscore.struct):
             oos.write(Depth.vctcls_askQuantities, 6, self.askQuantities);
         if self.extraParams:
             oos.write(Depth.mapcls_extraParams, 7, self.extraParams);
-        oos.resumePrecision();
         return oos.getBuffer();
     
     def fromBuffer(self,buff):
         ios = tarscore.TarsInputStream(buff);
-        ios.savePrecision();
         self.symbol = ios.read(tarscore.string, 1, False, self.symbol);
         self.bidPrices = ios.read(Depth.vctcls_bidPrices, 2, False, self.bidPrices);
         self.askPrices = ios.read(Depth.vctcls_askPrices, 3, False, self.askPrices);
@@ -621,7 +574,6 @@ class Depth(tarscore.struct):
         self.bidQuantities = ios.read(Depth.vctcls_bidQuantities, 5, False, self.bidQuantities);
         self.askQuantities = ios.read(Depth.vctcls_askQuantities, 6, False, self.askQuantities);
         self.extraParams = ios.read(Depth.mapcls_extraParams, 7, False, self.extraParams);
-        self._tars_double_precision_ = ios.resumePrecision();
     
     @staticmethod
     def writeToJson( oos, value):
@@ -690,42 +642,34 @@ class CostReq(tarscore.struct):
     
     @staticmethod
     def writeTo(oos, value):
-        oos.savePrecision(value._tars_double_precision_);
         if value.text != "":
             oos.write(tarscore.string, 1, value.text);
         if value.toApama != False:
             oos.write(tarscore.boolean, 2, value.toApama);
         oos.write(Depth, 3, value.depth);
-        oos.resumePrecision();
     
     @staticmethod
     def readFrom(ios):
-        ios.savePrecision();
         value = CostReq();
         value.text= ios.read(tarscore.string, 1, False, value.text);
         value.toApama= ios.read(tarscore.boolean, 2, False, value.toApama);
         value.depth= ios.read(Depth, 3, False, value.depth);
-        value._tars_double_precision_ = ios.resumePrecision();
         return value;
     
     def toBuffer(self):
         oos = tarscore.TarsOutputStream();
-        oos.savePrecision(self._tars_double_precision_);
         if self.text != "":
             oos.write(tarscore.string, 1, self.text);
         if self.toApama != False:
             oos.write(tarscore.boolean, 2, self.toApama);
         oos.write(Depth, 3, self.depth);
-        oos.resumePrecision();
         return oos.getBuffer();
     
     def fromBuffer(self,buff):
         ios = tarscore.TarsInputStream(buff);
-        ios.savePrecision();
         self.text = ios.read(tarscore.string, 1, False, self.text);
         self.toApama = ios.read(tarscore.boolean, 2, False, self.toApama);
         self.depth = ios.read(Depth, 3, False, self.depth);
-        self._tars_double_precision_ = ios.resumePrecision();
     
     @staticmethod
     def writeToJson( oos, value):
@@ -780,7 +724,6 @@ class CostItem(tarscore.struct):
     
     @staticmethod
     def writeTo(oos, value):
-        oos.savePrecision(value._tars_double_precision_);
         if value.count != 0:
             oos.write(tarscore.int64, 1, value.count);
         if value.timeFirst != 0:
@@ -791,23 +734,19 @@ class CostItem(tarscore.struct):
             oos.write(tarscore.double, 4, value.avg);
         if value.msg != "":
             oos.write(tarscore.string, 5, value.msg);
-        oos.resumePrecision();
     
     @staticmethod
     def readFrom(ios):
-        ios.savePrecision();
         value = CostItem();
         value.count= ios.read(tarscore.int64, 1, False, value.count);
         value.timeFirst= ios.read(tarscore.int64, 2, False, value.timeFirst);
         value.timeCuurent= ios.read(tarscore.int64, 3, False, value.timeCuurent);
         value.avg= ios.read(tarscore.double, 4, False, value.avg);
         value.msg= ios.read(tarscore.string, 5, False, value.msg);
-        value._tars_double_precision_ = ios.resumePrecision();
         return value;
     
     def toBuffer(self):
         oos = tarscore.TarsOutputStream();
-        oos.savePrecision(self._tars_double_precision_);
         if self.count != 0:
             oos.write(tarscore.int64, 1, self.count);
         if self.timeFirst != 0:
@@ -818,18 +757,15 @@ class CostItem(tarscore.struct):
             oos.write(tarscore.double, 4, self.avg);
         if self.msg != "":
             oos.write(tarscore.string, 5, self.msg);
-        oos.resumePrecision();
         return oos.getBuffer();
     
     def fromBuffer(self,buff):
         ios = tarscore.TarsInputStream(buff);
-        ios.savePrecision();
         self.count = ios.read(tarscore.int64, 1, False, self.count);
         self.timeFirst = ios.read(tarscore.int64, 2, False, self.timeFirst);
         self.timeCuurent = ios.read(tarscore.int64, 3, False, self.timeCuurent);
         self.avg = ios.read(tarscore.double, 4, False, self.avg);
         self.msg = ios.read(tarscore.string, 5, False, self.msg);
-        self._tars_double_precision_ = ios.resumePrecision();
     
     @staticmethod
     def writeToJson( oos, value):
@@ -890,38 +826,30 @@ class FetchReq(tarscore.struct):
     
     @staticmethod
     def writeTo(oos, value):
-        oos.savePrecision(value._tars_double_precision_);
         if value.msg != "":
             oos.write(tarscore.string, 1, value.msg);
         if value.req:
             oos.write(value.vctcls_req, 2, value.req);
-        oos.resumePrecision();
     
     @staticmethod
     def readFrom(ios):
-        ios.savePrecision();
         value = FetchReq();
         value.msg= ios.read(tarscore.string, 1, False, value.msg);
         value.req= ios.read(value.vctcls_req, 2, False, value.req);
-        value._tars_double_precision_ = ios.resumePrecision();
         return value;
     
     def toBuffer(self):
         oos = tarscore.TarsOutputStream();
-        oos.savePrecision(self._tars_double_precision_);
         if self.msg != "":
             oos.write(tarscore.string, 1, self.msg);
         if self.req:
             oos.write(FetchReq.vctcls_req, 2, self.req);
-        oos.resumePrecision();
         return oos.getBuffer();
     
     def fromBuffer(self,buff):
         ios = tarscore.TarsInputStream(buff);
-        ios.savePrecision();
         self.msg = ios.read(tarscore.string, 1, False, self.msg);
         self.req = ios.read(FetchReq.vctcls_req, 2, False, self.req);
-        self._tars_double_precision_ = ios.resumePrecision();
     
     @staticmethod
     def writeToJson( oos, value):
@@ -971,38 +899,30 @@ class FetchRsp(tarscore.struct):
     
     @staticmethod
     def writeTo(oos, value):
-        oos.savePrecision(value._tars_double_precision_);
         if value.name2Cost:
             oos.write(value.mapcls_name2Cost, 1, value.name2Cost);
         if value.items:
             oos.write(value.vctcls_items, 2, value.items);
-        oos.resumePrecision();
     
     @staticmethod
     def readFrom(ios):
-        ios.savePrecision();
         value = FetchRsp();
         value.name2Cost= ios.read(value.mapcls_name2Cost, 1, False, value.name2Cost);
         value.items= ios.read(value.vctcls_items, 2, False, value.items);
-        value._tars_double_precision_ = ios.resumePrecision();
         return value;
     
     def toBuffer(self):
         oos = tarscore.TarsOutputStream();
-        oos.savePrecision(self._tars_double_precision_);
         if self.name2Cost:
             oos.write(FetchRsp.mapcls_name2Cost, 1, self.name2Cost);
         if self.items:
             oos.write(FetchRsp.vctcls_items, 2, self.items);
-        oos.resumePrecision();
         return oos.getBuffer();
     
     def fromBuffer(self,buff):
         ios = tarscore.TarsInputStream(buff);
-        ios.savePrecision();
         self.name2Cost = ios.read(FetchRsp.mapcls_name2Cost, 1, False, self.name2Cost);
         self.items = ios.read(FetchRsp.vctcls_items, 2, False, self.items);
-        self._tars_double_precision_ = ios.resumePrecision();
     
     @staticmethod
     def writeToJson( oos, value):
@@ -1290,9 +1210,9 @@ class Hello (Servant):
     def onDispatch(self,current ,response):
         func_name = current.getFuncName()
         if func_name == "add":
-            if current.getRequestVersion() == tarsconst.WUPVERSION:
+            if current.getRequestVersion() == tarsconst.TUPVERSION:
                 _is = tarscore.TarsUniPacket();
-                _is.decode( current.getRequestBuffer());
+                _is.decode_payload(current.getRequestBuffer());
                 a = _is.get(tarscore.int32, 'a', True,tarscore.int32());
                 b = _is.get(tarscore.int32, 'b', True,tarscore.int32());
                 
@@ -1301,7 +1221,7 @@ class Hello (Servant):
                 if current.isResponse():
                     _os = tarscore.TarsUniPacket() ;
                     _os.put(tarscore.int32, '',_ret);
-                    response.assign(_os.encode());
+                    response.assign(_os.encode_payload());
                 return tarsconst.TARSSERVERSUCCESS;
             
             elif current.getRequestVersion() == tarsconst.JSONVERSION:
@@ -1331,9 +1251,9 @@ class Hello (Servant):
                 return tarsconst.TARSSERVERSUCCESS;
 
         elif func_name == "fetchCost":
-            if current.getRequestVersion() == tarsconst.WUPVERSION:
+            if current.getRequestVersion() == tarsconst.TUPVERSION:
                 _is = tarscore.TarsUniPacket();
-                _is.decode( current.getRequestBuffer());
+                _is.decode_payload(current.getRequestBuffer());
                 req = _is.get(FetchReq, 'req', True,FetchReq());
                 rsp = _is.get(FetchRsp, 'rsp', False,FetchRsp());
                 
@@ -1343,7 +1263,7 @@ class Hello (Servant):
                     _os = tarscore.TarsUniPacket() ;
                     _os.put(tarscore.int32, '',_ret);
                     _os.put(FetchRsp, 'rsp',rsp);
-                    response.assign(_os.encode());
+                    response.assign(_os.encode_payload());
                 return tarsconst.TARSSERVERSUCCESS;
             
             elif current.getRequestVersion() == tarsconst.JSONVERSION:
@@ -1375,9 +1295,9 @@ class Hello (Servant):
                 return tarsconst.TARSSERVERSUCCESS;
 
         elif func_name == "test":
-            if current.getRequestVersion() == tarsconst.WUPVERSION:
+            if current.getRequestVersion() == tarsconst.TUPVERSION:
                 _is = tarscore.TarsUniPacket();
-                _is.decode( current.getRequestBuffer());
+                _is.decode_payload(current.getRequestBuffer());
                 req = _is.get(TestReq, 'req', True,TestReq());
                 rsp = _is.get(TestRsp, 'rsp', False,TestRsp());
                 
@@ -1387,7 +1307,7 @@ class Hello (Servant):
                     _os = tarscore.TarsUniPacket() ;
                     _os.put(tarscore.int32, '',_ret);
                     _os.put(TestRsp, 'rsp',rsp);
-                    response.assign(_os.encode());
+                    response.assign(_os.encode_payload());
                 return tarsconst.TARSSERVERSUCCESS;
             
             elif current.getRequestVersion() == tarsconst.JSONVERSION:
@@ -1419,9 +1339,9 @@ class Hello (Servant):
                 return tarsconst.TARSSERVERSUCCESS;
 
         elif func_name == "testCost":
-            if current.getRequestVersion() == tarsconst.WUPVERSION:
+            if current.getRequestVersion() == tarsconst.TUPVERSION:
                 _is = tarscore.TarsUniPacket();
-                _is.decode( current.getRequestBuffer());
+                _is.decode_payload(current.getRequestBuffer());
                 text = _is.get(CostReq, 'text', True,CostReq());
                 serverUs = _is.get(tarscore.int64, 'serverUs', False,tarscore.int64());
                 
@@ -1431,7 +1351,7 @@ class Hello (Servant):
                     _os = tarscore.TarsUniPacket() ;
                     _os.put(tarscore.int32, '',_ret);
                     _os.put(tarscore.int64, 'serverUs',serverUs.value);
-                    response.assign(_os.encode());
+                    response.assign(_os.encode_payload());
                 return tarsconst.TARSSERVERSUCCESS;
             
             elif current.getRequestVersion() == tarsconst.JSONVERSION:
@@ -1463,9 +1383,9 @@ class Hello (Servant):
                 return tarsconst.TARSSERVERSUCCESS;
 
         elif func_name == "testData":
-            if current.getRequestVersion() == tarsconst.WUPVERSION:
+            if current.getRequestVersion() == tarsconst.TUPVERSION:
                 _is = tarscore.TarsUniPacket();
-                _is.decode( current.getRequestBuffer());
+                _is.decode_payload(current.getRequestBuffer());
                 req = _is.get(TestReq, 'req', True,TestReq());
                 rsp = _is.get(TestRsp, 'rsp', False,TestRsp());
                 
@@ -1475,7 +1395,7 @@ class Hello (Servant):
                     _os = tarscore.TarsUniPacket() ;
                     _os.put(EnoStatus, '',_ret);
                     _os.put(TestRsp, 'rsp',rsp);
-                    response.assign(_os.encode());
+                    response.assign(_os.encode_payload());
                 return tarsconst.TARSSERVERSUCCESS;
             
             elif current.getRequestVersion() == tarsconst.JSONVERSION:
@@ -1507,9 +1427,9 @@ class Hello (Servant):
                 return tarsconst.TARSSERVERSUCCESS;
 
         elif func_name == "testParams":
-            if current.getRequestVersion() == tarsconst.WUPVERSION:
+            if current.getRequestVersion() == tarsconst.TUPVERSION:
                 _is = tarscore.TarsUniPacket();
-                _is.decode( current.getRequestBuffer());
+                _is.decode_payload(current.getRequestBuffer());
                 a = _is.get(tarscore.int32, 'a', True,tarscore.int32());
                 req = _is.get(TestReq, 'req', True,TestReq());
                 itemReq = _is.get(DataItem, 'itemReq', True,DataItem());
@@ -1525,7 +1445,7 @@ class Hello (Servant):
                     _os.put(DataItem, 'itemRsp',itemRsp);
                     _os.put(TestRsp, 'rsp',rsp);
                     _os.put(tarscore.string, 'c',c.value);
-                    response.assign(_os.encode());
+                    response.assign(_os.encode_payload());
                 return tarsconst.TARSSERVERSUCCESS;
             
             elif current.getRequestVersion() == tarsconst.JSONVERSION:
@@ -1572,11 +1492,11 @@ class Hello (Servant):
 
     @staticmethod
     def async_response_add( current, _ret):
-        if current.getRequestVersion() == tarsconst.WUPVERSION:
+        if current.getRequestVersion() == tarsconst.TUPVERSION:
             _os = tarscore.TarsUniPacket();
             _os.put(tarscore.int32, '',_ret);
             
-            current.sendResponse(tarsconst.TARSSERVERSUCCESS, _os.encode());
+            current.sendResponse(tarsconst.TARSSERVERSUCCESS, _os.encode_payload());
         
         elif current.getRequestVersion() == tarsconst.JSONVERSION:
             _os = tarscore.JsonOutputStream();
@@ -1592,11 +1512,11 @@ class Hello (Servant):
 
     @staticmethod
     def async_response_pushadd( current, _ret):
-        if current.getRequestVersion() == tarsconst.WUPVERSION:
+        if current.getRequestVersion() == tarsconst.TUPVERSION:
             _os = tarscore.TarsUniPacket();
             _os.put(tarscore.int32, '',_ret);
             
-            current.sendPushResponse(tarsconst.TARSSERVERSUCCESS, "add", _os.encode());
+            current.sendPushResponse(tarsconst.TARSSERVERSUCCESS, "add", _os.encode_payload());
         
         elif current.getRequestVersion() == tarsconst.JSONVERSION:
             _os = tarscore.JsonOutputStream();
@@ -1612,12 +1532,12 @@ class Hello (Servant):
 
     @staticmethod
     def async_response_fetchCost( current, _ret, rsp):
-        if current.getRequestVersion() == tarsconst.WUPVERSION:
+        if current.getRequestVersion() == tarsconst.TUPVERSION:
             _os = tarscore.TarsUniPacket();
             _os.put(tarscore.int32, '',_ret);
             _os.put(FetchRsp, 'rsp',rsp);
             
-            current.sendResponse(tarsconst.TARSSERVERSUCCESS, _os.encode());
+            current.sendResponse(tarsconst.TARSSERVERSUCCESS, _os.encode_payload());
         
         elif current.getRequestVersion() == tarsconst.JSONVERSION:
             _os = tarscore.JsonOutputStream();
@@ -1635,12 +1555,12 @@ class Hello (Servant):
 
     @staticmethod
     def async_response_pushfetchCost( current, _ret, rsp):
-        if current.getRequestVersion() == tarsconst.WUPVERSION:
+        if current.getRequestVersion() == tarsconst.TUPVERSION:
             _os = tarscore.TarsUniPacket();
             _os.put(tarscore.int32, '',_ret);
             _os.put(FetchRsp, 'rsp',rsp);
             
-            current.sendPushResponse(tarsconst.TARSSERVERSUCCESS, "fetchCost", _os.encode());
+            current.sendPushResponse(tarsconst.TARSSERVERSUCCESS, "fetchCost", _os.encode_payload());
         
         elif current.getRequestVersion() == tarsconst.JSONVERSION:
             _os = tarscore.JsonOutputStream();
@@ -1658,12 +1578,12 @@ class Hello (Servant):
 
     @staticmethod
     def async_response_test( current, _ret, rsp):
-        if current.getRequestVersion() == tarsconst.WUPVERSION:
+        if current.getRequestVersion() == tarsconst.TUPVERSION:
             _os = tarscore.TarsUniPacket();
             _os.put(tarscore.int32, '',_ret);
             _os.put(TestRsp, 'rsp',rsp);
             
-            current.sendResponse(tarsconst.TARSSERVERSUCCESS, _os.encode());
+            current.sendResponse(tarsconst.TARSSERVERSUCCESS, _os.encode_payload());
         
         elif current.getRequestVersion() == tarsconst.JSONVERSION:
             _os = tarscore.JsonOutputStream();
@@ -1681,12 +1601,12 @@ class Hello (Servant):
 
     @staticmethod
     def async_response_pushtest( current, _ret, rsp):
-        if current.getRequestVersion() == tarsconst.WUPVERSION:
+        if current.getRequestVersion() == tarsconst.TUPVERSION:
             _os = tarscore.TarsUniPacket();
             _os.put(tarscore.int32, '',_ret);
             _os.put(TestRsp, 'rsp',rsp);
             
-            current.sendPushResponse(tarsconst.TARSSERVERSUCCESS, "test", _os.encode());
+            current.sendPushResponse(tarsconst.TARSSERVERSUCCESS, "test", _os.encode_payload());
         
         elif current.getRequestVersion() == tarsconst.JSONVERSION:
             _os = tarscore.JsonOutputStream();
@@ -1704,12 +1624,12 @@ class Hello (Servant):
 
     @staticmethod
     def async_response_testCost( current, _ret, serverUs):
-        if current.getRequestVersion() == tarsconst.WUPVERSION:
+        if current.getRequestVersion() == tarsconst.TUPVERSION:
             _os = tarscore.TarsUniPacket();
             _os.put(tarscore.int32, '',_ret);
             _os.put(tarscore.int64, 'serverUs',serverUs.value);
             
-            current.sendResponse(tarsconst.TARSSERVERSUCCESS, _os.encode());
+            current.sendResponse(tarsconst.TARSSERVERSUCCESS, _os.encode_payload());
         
         elif current.getRequestVersion() == tarsconst.JSONVERSION:
             _os = tarscore.JsonOutputStream();
@@ -1727,12 +1647,12 @@ class Hello (Servant):
 
     @staticmethod
     def async_response_pushtestCost( current, _ret, serverUs):
-        if current.getRequestVersion() == tarsconst.WUPVERSION:
+        if current.getRequestVersion() == tarsconst.TUPVERSION:
             _os = tarscore.TarsUniPacket();
             _os.put(tarscore.int32, '',_ret);
             _os.put(tarscore.int64, 'serverUs',serverUs.value);
             
-            current.sendPushResponse(tarsconst.TARSSERVERSUCCESS, "testCost", _os.encode());
+            current.sendPushResponse(tarsconst.TARSSERVERSUCCESS, "testCost", _os.encode_payload());
         
         elif current.getRequestVersion() == tarsconst.JSONVERSION:
             _os = tarscore.JsonOutputStream();
@@ -1750,12 +1670,12 @@ class Hello (Servant):
 
     @staticmethod
     def async_response_testData( current, _ret, rsp):
-        if current.getRequestVersion() == tarsconst.WUPVERSION:
+        if current.getRequestVersion() == tarsconst.TUPVERSION:
             _os = tarscore.TarsUniPacket();
             _os.put(EnoStatus, '',_ret);
             _os.put(TestRsp, 'rsp',rsp);
             
-            current.sendResponse(tarsconst.TARSSERVERSUCCESS, _os.encode());
+            current.sendResponse(tarsconst.TARSSERVERSUCCESS, _os.encode_payload());
         
         elif current.getRequestVersion() == tarsconst.JSONVERSION:
             _os = tarscore.JsonOutputStream();
@@ -1773,12 +1693,12 @@ class Hello (Servant):
 
     @staticmethod
     def async_response_pushtestData( current, _ret, rsp):
-        if current.getRequestVersion() == tarsconst.WUPVERSION:
+        if current.getRequestVersion() == tarsconst.TUPVERSION:
             _os = tarscore.TarsUniPacket();
             _os.put(EnoStatus, '',_ret);
             _os.put(TestRsp, 'rsp',rsp);
             
-            current.sendPushResponse(tarsconst.TARSSERVERSUCCESS, "testData", _os.encode());
+            current.sendPushResponse(tarsconst.TARSSERVERSUCCESS, "testData", _os.encode_payload());
         
         elif current.getRequestVersion() == tarsconst.JSONVERSION:
             _os = tarscore.JsonOutputStream();
@@ -1796,14 +1716,14 @@ class Hello (Servant):
 
     @staticmethod
     def async_response_testParams( current, _ret, itemRsp, rsp, c):
-        if current.getRequestVersion() == tarsconst.WUPVERSION:
+        if current.getRequestVersion() == tarsconst.TUPVERSION:
             _os = tarscore.TarsUniPacket();
             _os.put(tarscore.int32, '',_ret);
             _os.put(DataItem, 'itemRsp',itemRsp);
             _os.put(TestRsp, 'rsp',rsp);
             _os.put(tarscore.string, 'c',c.value);
             
-            current.sendResponse(tarsconst.TARSSERVERSUCCESS, _os.encode());
+            current.sendResponse(tarsconst.TARSSERVERSUCCESS, _os.encode_payload());
         
         elif current.getRequestVersion() == tarsconst.JSONVERSION:
             _os = tarscore.JsonOutputStream();
@@ -1825,14 +1745,14 @@ class Hello (Servant):
 
     @staticmethod
     def async_response_pushtestParams( current, _ret, itemRsp, rsp, c):
-        if current.getRequestVersion() == tarsconst.WUPVERSION:
+        if current.getRequestVersion() == tarsconst.TUPVERSION:
             _os = tarscore.TarsUniPacket();
             _os.put(tarscore.int32, '',_ret);
             _os.put(DataItem, 'itemRsp',itemRsp);
             _os.put(TestRsp, 'rsp',rsp);
             _os.put(tarscore.string, 'c',c.value);
             
-            current.sendPushResponse(tarsconst.TARSSERVERSUCCESS, "testParams", _os.encode());
+            current.sendPushResponse(tarsconst.TARSSERVERSUCCESS, "testParams", _os.encode_payload());
         
         elif current.getRequestVersion() == tarsconst.JSONVERSION:
             _os = tarscore.JsonOutputStream();
