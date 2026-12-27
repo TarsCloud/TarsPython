@@ -19,6 +19,8 @@ class JsonOutputStream(object):
 
     @staticmethod
     def wirteitem(coder , item ):
+        if coder.__tars_index__ == 13:
+            return list(bytes(item))
         #map
         if coder.__tars_index__ == 8:
             dit = {}
@@ -68,7 +70,9 @@ class JsonOutputStream(object):
         self._json_dict[tag] = tmp._json_dict
 
     def write(self, coder, tag, value):
-        if coder.__tars_index__ == 8:
+        if coder.__tars_index__ == 13:
+            self._json_dict[tag] = self.wirteitem(coder, value)
+        elif coder.__tars_index__ == 8:
             self.__writeMap(coder, tag, value);
         elif coder.__tars_index__ == 9:
             self.__writeVector(coder, tag, value);
@@ -89,6 +93,13 @@ class JsonInputStream(object):
 
     @staticmethod
     def readitem(coder , item , require, default=None):
+        if coder.__tars_index__ == 13:
+            if isinstance(item, dict) and item.get("type") == "Buffer":
+                item = item.get("data")
+            if not isinstance(item, list) or any(
+                    type(b) is not int or not -128 <= b <= 255 for b in item):
+                raise ValueError("expected a JSON array of bytes")
+            return bytes(b & 255 for b in item)
         #map
         if coder.__tars_index__ == 8:
             dit = {}
@@ -156,7 +167,11 @@ class JsonInputStream(object):
 
     def read(self, coder, tag, require, default=None):
         if coder.__tars_index__ == 13:
-            return self.__readBytes(tag, require, default);
+            if tag not in self._json_dict:
+                if require:
+                    raise TarsTarsDecodeRequireNotExist("require field not exist, tag: %s" % tag)
+                return default
+            return self.readitem(coder, self._json_dict[tag], require)
         elif coder.__tars_index__ == 8:
             return self.__readMap(coder, tag, require, default);
         elif coder.__tars_index__ == 9:
