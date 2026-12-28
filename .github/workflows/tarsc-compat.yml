@@ -29,5 +29,13 @@ jobs:
           cmake -S . -B build -DTARS_INSTALL_PATH="$RUNNER_TEMP/stage$RUNNER_TEMP/sdk" "${opts[@]}" -DPython3_EXECUTABLE="$(which python)"
           cmake --build build --parallel 4
           python -m pip install --no-index build/release/content/*.whl
-      - name: Test installed wheel and packaging
+      - name: Compile C++ interoperability peer against the staged SDK
+        run: |
+          sdk="$RUNNER_TEMP/stage$RUNNER_TEMP/sdk"
+          compiler=$(sh tarscpp/scripts/install-tarsc.sh --ensure)
+          "$compiler" --cpp_out="$RUNNER_TEMP" example/HelloServer/Hello.tars
+          c++ -std=c++14 -DTARS_STD_SHARED_PTR -I"$sdk/include" -I"$RUNNER_TEMP" unit-test/peer.cpp \
+            -L"$sdk/lib" -ltarsservant -ltarsutil -pthread -ldl -o "$RUNNER_TEMP/peer"
+          echo "TARS_CPP_PEER=$RUNNER_TEMP/peer" >> "$GITHUB_ENV"
+      - name: Test wheel, packaging and bidirectional loopback RPC
         run: python -m unittest discover -s unit-test -p 'test_*.py'
