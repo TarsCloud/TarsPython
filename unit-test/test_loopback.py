@@ -57,6 +57,17 @@ class Reply(HelloPrxCallback):
 
 
 class RpcTest(unittest.TestCase):
+    def test_unanswered_call_times_out(self):
+        # A live listener that never responds distinguishes a deadline from refusal.
+        with socket.socket() as listener:
+            listener.bind(("127.0.0.1", 0))
+            listener.listen(1)
+            port = listener.getsockname()[1]
+            proxy = HelloProxy(f"Test.HelloServer.HelloObj@tcp -h 127.0.0.1 -p {port} -t 3000")
+            proxy.prx.tars_timeout(300)
+            with self.assertRaisesRegex(RuntimeError, "invoke timeout"):
+                proxy.add(1, 2)
+
     def test_sync_and_async(self):
         self.exercise([sys.executable, str(Path(__file__).resolve())])
 
