@@ -7,12 +7,11 @@ include("${CMAKE_CURRENT_LIST_DIR}/tarscpp/cmake/CheckTarsc.cmake")
 option(TARS_MYSQL "default mysql" ON)
 
 if(WIN32)
-    option(TARS_INSTALL_PATH "tars install path" "c:\\tars\\cpp")
-    include (${TARS_INSTALL_PATH}\\makefile\\tars-tools.cmake)
+    set(TARS_INSTALL_PATH "C:/tars/cpp" CACHE PATH "TarsCpp SDK installation directory")
 else()
-    option(TARS_INSTALL_PATH "tars install path" "/usr/local/tars/cpp")
-    include (${TARS_INSTALL_PATH}/makefile/tars-tools.cmake)
+    set(TARS_INSTALL_PATH "/usr/local/tars/cpp" CACHE PATH "TarsCpp SDK installation directory")
 endif()
+include("${TARS_INSTALL_PATH}/makefile/tars-tools.cmake")
 
 #生成版本信息
 set(VERSION_MAJOR 1) # 主版本号

@@ -21,7 +21,6 @@ jobs:
         shell: bash
         run: |
           git submodule update --init --recursive
-          sh tarscpp/scripts/install-tarsc.sh
           python -m pip install cmake==3.31.6 'setuptools<81' wheel
           opts=(-DTARS_STD_SHARED_PTR=ON -DTARS_SSL=OFF -DTARS_MYSQL=OFF -DTARS_GZIP=OFF -DCMAKE_DISABLE_FIND_PACKAGE_BISON=ON -DCMAKE_DISABLE_FIND_PACKAGE_FLEX=ON)
           cmake -S tarscpp -B sdk-build -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/sdk" -DONLY_LIB=ON -DCMAKE_BUILD_TYPE=Release "${opts[@]}"

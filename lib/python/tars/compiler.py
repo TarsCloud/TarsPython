@@ -12,9 +12,9 @@ def main():
         scripts = Path(__file__).resolve().parents[3] / "tarscpp" / "scripts"
     if os.name == "nt":
         cmd = ["powershell.exe", "-NoProfile", "-NonInteractive", "-File",
-               str(scripts / "install-tarsc.ps1"), "-Resolve"]
+               str(scripts / "install-tarsc.ps1"), "-Ensure"]
     else:
-        cmd = ["sh", str(scripts / "install-tarsc.sh"), "--resolve"]
+        cmd = ["sh", str(scripts / "install-tarsc.sh"), "--ensure"]
     result = subprocess.run(cmd, stdout=subprocess.PIPE, universal_newlines=True)
     if result.returncode:
         return result.returncode
